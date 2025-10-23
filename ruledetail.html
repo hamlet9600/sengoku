@@ -1,0 +1,319 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<META http-equiv="Content-Script-Type" content="JavaScript1.1">
+<META http-equiv="Content-Style-Type" content="text/css">
+<script language="JavaScript">
+<!--
+if(navigator.appName == 'Netscape' ){
+	document.write('<link rel="STYLESHEET" href="sengoku_ns.css">');
+}else{
+	document.write('<link rel="STYLESHEET" href="sengoku.css">');
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+div.clm { font-family: monospace; color: #000000; background: #FFFFCC;
+		width:90%; margin-left:20px; padding: 10px 10px 10px 10px }
+span.shiki { font-family: monospace; color: #000000 }
+.det { border-color: #CC8080; border-style: solid solid solid solid }
+td.det { background: #FFFFFF }
+th { background: #FFFFCC }
+h6 { color: #00A000 }
+dt { color: #303080 }
+caption { font-size: 9pt; font-style: italic; color: #603030 }
+//-->
+</style>
+<title>戦国掲示板【ルール詳細】</title>
+</head>
+<body>
+
+<div align="center">
+<p><img src="images/title.gif" alt="戦国掲示板"></p>
+<h4>ゲームルールの詳細についての説明&nbsp;<span class="sm">ver.1.10b版</span></h4>
+<table width="750" border="0" cellspacing="0" cellpadding="15" >
+	<tr>
+		<td width="750" bgcolor="#FFFFFF">
+			このページでは、戦国掲示板のゲーム部分のルールについてさらに詳細な説明をします。
+
+			<h5>登録プレイヤーの書き込み時の処理</h5>
+			<p>登録プレイヤーが掲示板に書き込みしたときには、以下のルールに従って処理が行われます。</p>
+			<dl>
+				<dt>所属する大名の石高の計算</dt>
+				<dd><p>プレイヤーが所属する大名（自分が大名の場合は自分自身）の領国の石高の合計が求められます。</p>
+				<p>ただし領国なしの大名は石高20万石として計算されます。</p></dd>
+				<dt>同じ大名家に所属する部将以上の数の計算</dt>
+				<dd>プレイヤーと同じ大名家に所属するキャラクターのうち、部将・重臣・大名の数の合計が求められます。</dd>
+				<dt>ひとりあたり石高の計算</dt>
+				<dd>石高合計を部将以上の人数で割って、ひとりあたりの石高が求められます。</dd>
+				<dt><a name="gunbi">増加対象となる兵科の決定</a></dt>
+				<dd><p>どの兵科（歩兵・騎馬・鉄砲）の部隊数が増加するかは、プレイヤーの「重点兵科」の設定に基づき、それに乱数による変化を加えたもので判定されます。</p>
+				<p>従って「重点兵科」に設定した兵科の部隊数が増える可能性が最も高く、ときおり異なる兵科の部隊数が増えることもある、ということになります。</p></dd>
+				<dt>部隊数増加量の決定</dt>
+				<dd><p>ひとりあたり石高に比例して、乱数による修正を加えた「増加する戦力量」が決定され、それを増加対象の兵科の「増強コスト」で
+				割った値が、部隊数の増加数となります。</p>
+				<p>増強コストは歩兵が2、騎馬が3、鉄砲が5です。</p>
+				<p>つまり、増加戦力量が30であるとき、増加対象兵科が歩兵であれば15部隊、騎馬であれば10部隊、鉄砲であれば6部隊増加することになります。</p>
+				<p>また、部隊数は表示上は整数になっていますが、データ上は小数の単位まで管理されています。</p>
+				<p>そのため、部隊数の増加量が0.4の場合、一度目の書き込みで0から0.4になっても、二度目の書き込みで0.4から0.8になっても、表示上は0のままですが、三度目の書き込みで0.8から1.2になると、表示も1になります。</p></dd>
+				<dt>実力の加算と身分の変動</dt>
+				<dd><p>大名以外のプレイヤーの場合、一度の書き込みにより実力値が1加算されます。</p>
+				<p>これにより次の身分の基準値に達すると、身分が上昇します。</p>
+				<p>部将になると、個人の部隊を持つようになり、登録情報の変更で「重点兵科」を設定できるようになります。</p>
+				<p>大名になると、これまで所属した大名家から独立して新たな大名家になり、登録情報の変更で「重点政策」と「攻撃対象」を設定できるようになります。</p></dd>
+			</dl>
+			<p>部隊数増加に関する計算における各パラメータの関連性は下記のようになります。</p>
+			<div class="clm">
+				<ol>
+				<li><em>増加する戦力量</em>は<em>石高総計</em>に<em>比例</em>し、<em>部将以上の人数</em>に<em>反比例</em>する</li>
+				<li><em>増加する部隊数</em>は<em>増加する戦力量</em>に<em>比例</em>し、<em>対象兵科の増強コスト</em>に<em>反比例</em>する</li>
+				</ol>
+			</div>
+
+			<h5>プレイヤーの登録内容変更時の処理</h5>
+			<p>登録済プレイヤーが登録内容の変更を行う場合、以下のルールに従って処理が行われます。</p>
+			<dl>
+				<dt>名前・顔アイコン</dt>
+				<dd><p>名前と顔アイコンはいつでも自由に変更が可能です。</p>
+				<p>ただし名前は他のキャラクタと重複するものは指定できません。</p></dd>
+				<dt>所属大名</dt>
+				<dd><p>大名以外のプレイヤーは、所属する大名家もいつでも自由に変更が可能です。</p>
+				<p>ただし部将・重臣の場合は、所有部隊数が半分になります。</p></dd>
+				<dt>重点兵科</dt>
+				<dd><p>部将・重臣・大名のプレイヤーは重点兵科を変更できます。</p>
+				<p>ここで選択した兵科は、書き込み時（大名の場合は戦略進行時も含む）の部隊数増加の対象になりやすくなります。</p></dd>
+				<dt>重点政策</dt>
+				<dd><p>大名のプレイヤーは重点政策を変更できます。</p>
+				<p>ここで選択した政策は、戦略進行時の政策の選択対象になりやすくなります。</p></dd>
+				<dt>攻撃対象</dt>
+				<dd><p>大名のプレイヤーは攻撃対象を変更できます。</p>
+				<p>戦略進行時に他国攻撃になった場合、この設定に従って攻撃する国が決定されます。</p>
+				<p>設定時は領国が隣接している大名家だけが選択可能になっています。領国を持たない大名の場合はすべての大名家から選択できます。</p>
+				<p>戦略進行による戦闘解決の結果、指定した大名家が隣接しなくなった場合、隣接する大名から自動的にランダムで対象が変更されます。</p></dd>
+			</dl>
+			<p>キャラクタの身分ごとの設定可能項目は下の表の通りです。</p>
+			<table border=1 cellpadding="5" cellspacing="1" class="det" style="margin-left:20px">
+				<caption>（表1）身分別設定可能項目一覧</caption>
+				<tr>
+					<th class="det">身分</th>
+					<th class="det">名前・アイコン</th>
+					<th class="det">所属大名</th>
+					<th class="det">重点兵科</th>
+					<th class="det">重点政策</th>
+					<th class="det">攻撃対象</th>
+				</tr>
+				<tr>
+					<td class="det">足軽～侍大将</td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det">×</td>
+					<td class="det">×</td>
+					<td class="det">×</td>
+				</tr>
+				<tr>
+					<td class="det">部将～重臣</td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det"><font style="color: red">○</font>（戦力半減）</td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det">×</td>
+					<td class="det">×</td>
+				</tr>
+				<tr>
+					<td class="det">大名</td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det">×</td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det"><font style="color: red">○</font></td>
+					<td class="det"><font style="color: red">○</font></td>
+				</tr>
+			</table>
+
+			<h5>戦略進行時の処理</h5>
+			<p>一日一回の戦略進行のときは、以下のルールに従って処理が行われます。</p>
+
+			<h6>大名の行動決定</h6>
+			<p>戦略進行時の行動順序は、各大名家の総戦力値の高い順になります。</p>
+			<p>戦力値は、その大名家に所属するすべてのキャラクタの戦力の合計になります。</p>
+			<p>行動の結果はその大名家の行動終了とともに反映され、次以降の順番の大名家の行動のときに影響します。</p>
+			<p>たとえば大名Aが軍備増強を行って戦力が250から260になったとして、次の順番の大名Bが大名Aに攻撃をしかけると、大名Aの戦力は260として計算される、ということです。</p>
+			<p>行動内容は領国開発、軍備増強、他国攻撃のいずれかから一つが選択されます。</p>
+			<p>行動の選択は、8割の確率でその大名の「重点政策」に設定されているものが選択され、残りふたつが各1割ずつの確率で選択されます。</p>
+			<p>領国を持たない大名の場合、決定された確率のうち「領国開発」の数値が二分されて残り二つに再配分されます。</p>
+			<p>つまり5回に1回は「重点政策」の設定と異なる行動をとります。</p>
+			<p>プレイヤー大名ではない初期大名（織田信長等のコンピュータ担当大名）の重点兵科・重点政策・攻撃目標の設定は、行動終了時に一定の確率で自動的にランダムに変化するようになっています。</p>
+
+			<h6>領国開発</h6>
+			<p>大名の行動が領国開発に決定した場合、まず領国から対象国がランダムに選択されます。</p>
+			<p>選択された領国の石高が、その国の初期石高の1.5倍を超えていないとき、石高がランダムで決定される値ぶんだけ上昇します。</p>
+			<p>小数単位の増加もデータ上は保持されていますが、メッセージとして掲示板エリアに表示されるのは、整数部分の値が実行前と比べて変化しているときのみです。</p>
+
+
+
+			<h6>軍備増強</h6>
+			<p>大名の行動が軍備増強に決定した場合、<a href="#gunbi">書き込み時のルール</a>と同じルールで、大名自身の部隊数が増加します。</p>
+
+			<h6>他国攻撃</h6>
+			<p>大名の行動が他国攻撃に決定した場合、まず攻撃目標に設定されている大名の領国が、自分の領国と隣接しているかどうかがチェックされます。</p>
+			<p>ただし、領国を持たない大名の場合、すべての大名が隣接するものとして扱われます。</p>
+			<p>もし目標の大名家の領国が隣接していないとき（たとえば自分より前の順番の大名の攻撃で隣接する領国を奪った場合など）は、その回は無行動になります。</p>
+			<p>その場合、隣接する大名家の中からランダムで攻撃目標が変更されます。</p>
+			<p>目標の大名家の領国が隣接しているときは、さらに隣接する国の中からランダムで攻撃する国が決定されます。</p>
+
+			<h6>合戦解決のルール</h6>
+			<p>他国攻撃により合戦が発生した場合、以下のルールに従って結果が計算されます。</p>
+			<dl>
+				<dt>戦力比の計算</dt>
+				<dd><p>攻撃側（他国攻撃に決定した大名家）、守備側（攻撃対象に決定した大名家）の双方について、所属するすべてのキャラクタの戦力値が合計されます。</p>
+				<p>このとき、各兵科ごとの部隊数と、兵科ごとの固有の戦力値をかけた値で計算します。</p>
+				<p>各兵科の戦力値は、歩兵が2、騎馬が3、鉄砲が5です。</p>
+				<p>つまり、歩兵が10部隊、騎馬が15部隊、鉄砲が4部隊なら、<span class="shiki">10×2 + 15×3 + 4×5 = 20 + 45 + 20 = 85</span>となります。</p>
+				<p>戦力値の計算には、小数部分も含まれます。</p>
+				<p>次に、このように求められた両者の戦力の比が求められます。</p></dd>
+				<dt>勝敗確率の計算</dt>
+				<dd><p>勝敗確率は、上記戦力比が<span class="shiki">1:1</span>の場合に2割が攻撃側勝利、6割が引き分け、2割が防御側勝利となります。</p>
+				<p>これに戦力比による修正を加えたものが勝敗確率になります。</p></dd>
+				<dt>結果の計算</dt>
+				<dd><p>乱数により、上記の勝敗確率に従って結果が求められます。</p>
+				<p>攻撃側勝利の場合のみ、攻撃目標となった国の支配権が守備側から攻撃側に移動します。</p></dd>
+				<dt>戦力被害の計算</dt>
+				<dd><p>まず上記の合戦結果により、攻撃側、守備側双方の大名家に対して乱数によって被害率が求められます（<a href="#hyo2">表2</a>参照）。</p>
+				<p>次にその大名家の全キャラクタの各兵科ごとの部隊数の合計に被害率をかけて、被害部隊数を求めます。</p>
+				<p>求められた被害部隊数をどのキャラクタにいくら振り分けるかを乱数で決定し、そのぶんをそれぞれの部隊数から減算します。</p>
+				<div class="clm">
+					<p>被害計算の一例:</p>
+					<p>下表の大名家A（大名A、重臣B、部将C）が大名家D（大名D、部将E）に対して攻撃し、</p>
+					<p>大名家Aの被害率24%、大名家Dの被害率11%と決定したとする。</p>
+					<table border=1 cellpadding="5" cellspacing="1" class="det" style="margin-left:20px">
+						<tr>
+							<th class="det">大名家</th>
+							<th class="det">キャラクタ</th>
+							<th class="det">保有部隊数</th>
+						</tr>
+						<tr>
+							<th rowspan="4" class="det">大名家A</th>
+							<td class="det">大名A</td>
+							<td class="det">歩兵17, 騎馬23, 鉄砲26</td>
+						</tr>
+						<tr>
+							<td class="det">重臣B</td>
+							<td class="det">歩兵31, 騎馬16, 鉄砲 9</td>
+						</tr>
+						<tr>
+							<td class="det">部将C</td>
+							<td class="det">歩兵 8, 騎馬 7, 鉄砲 3</td>
+						</tr>
+						<tr>
+							<td class="det">合計</td>
+							<td class="det">歩兵56, 騎馬46, 鉄砲38</td>
+						</tr>
+						<tr>
+							<th rowspan="3" class="det">大名家D</th>
+							<td class="det">大名D</td>
+							<td class="det">歩兵26, 騎馬 9, 鉄砲18</td>
+						</tr>
+						<tr>
+							<td class="det">部将E</td>
+							<td class="det">歩兵11, 騎馬11, 鉄砲 4</td>
+						</tr>
+						<tr>
+							<td class="det">合計</td>
+							<td class="det">歩兵37, 騎馬20, 鉄砲22</td>
+						</tr>
+					</table>
+					<p>この場合、大名家Aの被害部隊数の総数は、歩兵が56×0.24 = 13.44、騎馬が46×0.24 = 11.04、鉄砲が38×0.24 = 9.12となる。</p>
+					<p>同様に、大名家Dの被害部隊数の総数は、歩兵が37×0.11 = 4.07、騎馬が20×0.11 = 2.2、鉄砲が22×0.11 = 2.42となる。</p>
+					<p>これらの被害を乱数で各キャラクタに配分した結果の一例を下表に示す。</p>
+					<table border=1 cellpadding="5" cellspacing="1" class="det" style="margin-left:20px">
+						<tr>
+							<th class="det">大名家</th>
+							<th class="det">キャラクタ</th>
+							<th class="det">被害部隊数</th>
+							<th class="det">減算結果</th>
+						</tr>
+						<tr>
+							<th rowspan="4" class="det">大名家A</th>
+							<td class="det">大名A</td>
+							<td class="det">歩兵 4, 騎馬 4, 鉄砲 4</td>
+							<td class="det">歩兵13, 騎馬19, 鉄砲22</td>
+						</tr>
+						<tr>
+							<td class="det">重臣B</td>
+							<td class="det">歩兵 5, 騎馬 3, 鉄砲 3</td>
+							<td class="det">歩兵26, 騎馬13, 鉄砲 6</td>
+						</tr>
+						<tr>
+							<td class="det">部将C</td>
+							<td class="det">歩兵 4, 騎馬 4, 鉄砲 2</td>
+							<td class="det">歩兵 4, 騎馬 3, 鉄砲 1</td>
+						</tr>
+						<tr>
+							<td class="det">合計</td>
+							<td class="det">歩兵13, 騎馬11, 鉄砲 9</td>
+							<td class="det">歩兵43, 騎馬35, 鉄砲29</td>
+						</tr>
+						<tr>
+							<th rowspan="3" class="det">大名家D</th>
+							<td class="det">大名D</td>
+							<td class="det">歩兵 2, 騎馬 0, 鉄砲 2</td>
+							<td class="det">歩兵24, 騎馬 9, 鉄砲16</td>
+						</tr>
+						<tr>
+							<td class="det">部将E</td>
+							<td class="det">歩兵 2, 騎馬 2, 鉄砲 0</td>
+							<td class="det">歩兵 9, 騎馬 9, 鉄砲 4</td>
+						</tr>
+						<tr>
+							<td class="det">合計</td>
+							<td class="det">歩兵 4, 騎馬 2, 鉄砲 2</td>
+							<td class="det">歩兵33, 騎馬18, 鉄砲20</td>
+						</tr>
+					</table>
+				</div>
+				</dd>
+			</dl>
+			<p>合戦の結果による影響の一覧は下の表の通りです。</p>
+			<a name="hyo2">
+			<table border=1 cellpadding="5" cellspacing="1" class="det" style="margin-left:20px">
+				<caption>（表2）合戦結果別影響一覧</caption>
+				<tr>
+					<th class="det">結果</th>
+					<th class="det">領国支配権</th>
+					<th class="det">攻撃側被害</th>
+					<th class="det">防御側被害</th>
+				</tr>
+				<tr>
+					<td class="det">攻撃側勝利</td>
+					<td class="det">攻撃側に移転</td>
+					<td class="det">中</td>
+					<td class="det">大</td>
+				</tr>
+				<tr>
+					<td class="det">引き分け</td>
+					<td class="det">変化なし</td>
+					<td class="det">小</td>
+					<td class="det">小</td>
+				</tr>
+				<tr>
+					<td class="det">防御側勝利</td>
+					<td class="det">変化なし</td>
+					<td class="det">大</td>
+					<td class="det">中</td>
+				</tr>
+			</table></a>
+
+			<p align="center"><a href="index.cgi"><img src="images/back.gif" alt="戻る" border="0"></a></p>
+		</td>
+	</tr>
+</table>
+</div>
+<hr>
+<address><p>戦国掲示板 Feudal BBS ver.1.10b &copy;
+<a href="mailto:aroha@kats.cx">Kats Sakuma</a>, 2002</p>
+<a href="http://aroha.kats.cx/" target="_blank">
+<img src="images/banner.gif" width="200" height="40" alt="あろはわーくす"></a>
+</address>
+
+</body>
+</html>

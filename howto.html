@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<META http-equiv="Content-Script-Type" content="JavaScript1.1">
+<META http-equiv="Content-Style-Type" content="text/css">
+<script language="JavaScript">
+<!--
+if(navigator.appName == 'Netscape' ){
+	document.write('<link rel="STYLESHEET" href="sengoku_ns.css">');
+}else{
+	document.write('<link rel="STYLESHEET" href="sengoku.css">');
+}
+//-->
+</script>
+<title>戦国掲示板【説明】</title>
+</head>
+<body>
+
+<div align="center">
+<p><img src="images/title.gif" alt="戦国掲示板"></p>
+<h4>遊び方・使い方の説明</h4>
+<table width="600" border="0" cellspacing="0" cellpadding="15" >
+	<tr>
+		<td width="600" bgcolor="#FFFFFF">
+			<h5>参加登録</h5>
+			<p>ゲームに参加するには最初に参加登録をします。</p>
+			<p>参加登録をしなくても掲示板に書き込みをすることはできますが、ゲームには参加できません。</p>
+			<p>参加登録では以下の項目を記入します。</p>
+			<ol>
+				<em><li>名前</em>
+					<p>掲示板の書き込みに使用する名前を記入します。</p>
+					<p>ここで設定した名前で書き込みをすることで自分の分身が成長・出世します。</p>
+					<p>一度決定したら変更できませんので注意してください。</p>
+					<p>また全角/半角、大文字/小文字は区別されますので注意してください。</p>
+				<em><li>パスワード</em>
+					<p>登録内容を変更するときに必要になります。</p>
+					<p>半角英数字で2文字以上8文字以内で設定します。</p>
+					<p>記入欄がふたつありますので間違えないよう同じものを記入してください。</p>
+					<p>登録内容の変更ができなくなりますので、忘れないように注意してください。</p>
+				<em><li>武将名</em>
+					<p>ゲームで自分の分身となる武将の名前を記入します。</p>
+				<em><li>武将イメージ</em>
+					<p>ゲームで自分の分身となる武将の画像イメージを選択します。</p>
+					<p>表示されている中から選択することもできますし、URLを指定することでWeb上の任意のイメージを指定することもできます。</p>
+				<em><li>所属大名</em>
+					<p>自分の武将が仕える大名を選択します。</p>
+			</ol>
+			<h5>武将の成長・出世</h5>
+			<p>参加登録をすると、自分の武将が掲示板画面の右側、武将一覧に登場します。</p>
+			<p>以後、掲示板に書き込みをすることで「実力」が加算されていき、それに応じて身分も上がっていきます。</p>
+			<p align="center">
+				<table width="420" cellpadding="5" cellspacing="0" border="1">
+					<tr bgcolor="#CCFFFF">
+						<th width="60">実力</td>
+						<td width="60">0～9</td>
+						<td width="60">10～24</td>
+						<td width="60">25～44</td>
+						<td width="60">45～69</td>
+						<td width="60">70～99</td>
+						<td width="60">100～</td>
+					</tr>
+					<tr bgcolor="#FFFFCC">
+						<th width="60">身分</th>
+						<td width="60">足軽</td>
+						<td width="60">組頭</td>
+						<td width="60">侍大将</td>
+						<td width="60">部将</td>
+						<td width="60">重臣</td>
+						<td width="60">大名</td>
+					</tr>
+				</table>
+			</p>
+			<p>部将になると独自に部隊を持てるようになります。</p>
+			<p>大名になると所属する大名から独立して領国・配下を持つようになり、他の大名と戦うことになります。</p>
+			<h5>戦略の進行</h5>
+			<p>1日1回、戦略進行が発生します。</p>
+			<p>各大名がそれぞれの戦略方針に基づいて行動し、結果は掲示板に報告されます。</p>
+			<h5>方針の設定</h5>
+			<p>各参加者は自分の武将について方針を設定することができます。</p>
+			<p>設定は「登録内容変更」から行います。</p>
+			<p>設定できる項目は身分によって異なります。</p>
+			<p>
+				<dl style="text-indent: 2em">
+					<dt>足軽～侍大将</dt>
+					<dd>設定できる項目はありません。</dd>
+					<dt>部将～大名</dt>
+					<dd>重点兵科：歩兵、騎馬、鉄砲のどの部隊を重点的に増強するかを設定します。</dd>
+					<dt>大名</dt>
+					<dd>重点政策：領国開発、軍備増強、他家攻撃のどれを重視するかを設定します。他家攻撃を選択した場合、対象となる他大名も指定します。</dd>
+				</dl>
+			</p>
+			<p><em>兵科の違いについて</em></p>
+			<p>兵科には歩兵<img src="images/aric_01.gif">、騎馬<img src="images/aric_02.gif">、鉄砲<img src="images/aric_03.gif">があり、それぞれに特徴が異なります。</p>
+			<p>鉄砲<img src="images/aric_03.gif">が最も増強コストと戦力が高く、次いで騎馬<img src="images/aric_02.gif">、歩兵<img src="images/aric_01.gif">の順です。</p>
+			<p>増強コストが高いほど、部隊数が増えにくくなります。</p>
+			<h5>武将一覧の項目</h5>
+			<p>掲示板の右側に表示されている武将一覧は次のような構成になっています。</p>
+				<table width="420" class="stat" cellpadding="5" cellspacing="0">
+					<tr>
+						<td colspan="2" align="center" bgcolor="#CCFFFF"><em>徳川家</em>　　<span class="sm">戦力：502</span></td>
+					</tr>
+					<tr>
+						<td width="110" rowspan="4" valign="top"><img src="images/prt_04.gif" width="100" height="100" alt="徳川家康">
+						</td>
+						<td>【大名】徳川家康</td>
+					</tr>
+					<tr>
+						<td>領国：三河、遠江</td>
+					</tr>
+					<tr>
+						<td>石高：171万石</td>
+					</tr>
+					<tr>
+						<td><img src="images/aric_01.gif">：56　<img src="images/aric_02.gif">：43　<img src="images/aric_03.gif">：47</td>
+					</tr>
+					<tr>
+						<td width="110" rowspan="4" valign="top"><img src="images/prt_11.gif" width="100" height="100" alt="榊原康政">
+						</td>
+						<td>【部将】榊原康政</td>
+					</tr>
+					<tr>
+						<td>実力：63</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td><img src="images/aric_01.gif">：4　<img src="images/aric_02.gif">：6　<img src="images/aric_03.gif">：0</td>
+					</tr>
+				</table>
+			<p>各項目は以下のような意味を持ちます。</p>
+			<ul>
+				<em><li>大名家名</em>
+					<p>大名家の名前です。</p>
+				<em><li>大名家戦力</em>
+					<p>その大名家の戦力の合計です。配下の武将が持つ部隊の兵科と合計によって決まります。</p>
+				<em><li>武将身分</em>
+					<p>その武将の現在の身分です。</p>
+				<em><li>武将名</em>
+					<p>その武将の名前です。</p>
+				<em><li>領国　</em><span class="sm">（大名のみ）</span>
+					<p>その大名が支配している国の一覧です。</p>
+				<em><li>実力　</em><span class="sm">（重臣以下）</span>
+					<p>その武将の実力値です。掲示板に書き込みすることで上がり、この値によって身分が決まります。</p>
+				<em><li>石高　</em><span class="sm">（大名のみ）</span>
+					<p>その大名が支配している領国の生産力を総合したものです。戦略で開発をすることで上がります。</p>
+					<p>石高が高いほど軍備増強での部隊数の増え方が早くなります。</p>
+				<em><li>部隊　</em><span class="sm">（部将以上）</span></em>
+					<p>その武将が指揮する軍団の部隊数です。戦略で軍備増強をすることで増えます。</p>
+			</ul>
+			<h5>国について</h5>
+			<p>このゲームに登場する国の配置は以下の地図のようになっています。</p>
+			<p><img src="images/map.gif" alt="戦国地図" width="379" height="274"></p>
+			<p>大名が他の大名を攻撃するときは、領国どうしが隣接しあっていなければなりません。</p>
+			<p>ただし、まだ領国を持っていない大名はどの大名に対しても攻撃が可能です。</p>
+			<h5>出奔</h5>
+			<p>掲示板への書き込みが1ヶ月以上ないときは、その分身の武将は「出奔」してゲームから除外されます。</p>
+			<p>その武将のデータはすべて失われますので、再度参加したいときは登録からやり直してください。</p>
+			<h5>統一</h5>
+			<p>ひとりの大名がすべての領国を支配する状態になったら、天下統一となります。</p>
+			<p>統一が起きると、ゲームのデータは初期値にリセットされます。</p>
+			<h5>現在の設定について</h5>
+			<p>現在この掲示板に設定されている固有の設定については、<a href="showconf.cgi">こちらのページ</a>をご覧ください。</p>
+			<p align="center"><a href="index.cgi"><img src="images/back.gif" alt="戻る" border="0"></a></p>
+		</td>
+	</tr>
+</table>
+</div>
+<hr>
+<address><p>戦国掲示板 Feudal BBS ver.1.31 &copy;
+<a href="mailto:aroha@kats.cx">Kats Sakuma</a>, 2002</p>
+<a href="http://aroha.kats.cx/" target="_blank">
+<img src="images/banner.gif" width="200" height="40" alt="あろはわーくす"></a>
+</address>
+
+</body>
+</html>

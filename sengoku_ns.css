@@ -1,0 +1,126 @@
+body		{ background: #90FF90;
+				font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				line-height: 125%;
+				margin: 5px 5px 5px 5px }
+
+h1			{ font-size: 24px; color: #000090 }
+h2			{ font-size: 22px; color: #000090 }
+h3			{ font-size: 20px; color: #000090 }
+h4			{ font-size: 18px; color: #000090 }
+h5			{ font-size: 16px; color: #000090 }
+h6			{ font-size: 14px; color: #000090 }
+
+a:link		{ color: #4040FF;
+				text-decoration: none }
+a:hover		{ color: #FF6040;
+				text-decoration: underline }
+a:active	{ color: #FF4040;
+				text-decoration: underline }
+a:visited	{ color: #FF40FF;
+				text-decoration: none }
+
+p			{ text-indent: 1em;
+				margin-top: 0.5em;
+				margin-bottom: 0.5em }
+
+div			{ padding: 0.5em }
+
+td			{ font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				line-height: 125% }
+
+th			{ font-size: 14px }
+
+em			{ font-style: normal;
+				font-weight: bold;
+				color: #C03030 }
+
+address		{ font-style: italic;
+				font-size: 12px;
+				text-align: right }
+
+hr			{ width: 100%;
+				height: 3px;
+				margin: 0px;
+				border-color: #60E060;
+				border-style: ridge none ridge none }
+
+img			{ border-style: none none none none;
+				align: absmiddle }
+
+input		{ font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				background: #CCFFCC;
+				line-height: 125%;
+				border-color: #90FF90;
+				border-width: 2px;
+				border-style: ridge;
+				text-indent: 0em }
+
+input.btn	{ font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				background: #90FF90;
+				line-height: 125%;
+				border-color: #CCFFCC;
+				border-width: 2px;
+				border-style: outset }
+
+input.rd	{ border-color: #FF3030 }
+
+textarea	{ font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				background: #CCFFCC;
+				line-height: 125%;
+				border-color: #90FF90;
+				border-width: 2px;
+				border-style: ridge;
+				scrollbar-face-color: #80FF80;
+				scrollbar-shadow-color: #408040;
+				scrollbar-highlight-color: #A0FFA0;
+				scrollbar-3dlignt-color: #A0FFA0;
+				scrollbar-darkshadow-color: #306030;
+				scrollbar-track-color: #90FF90;
+				scrollbar-arrow-color: #408040;
+				text-indent: 0em }
+
+textarea.rd	{ border-color: #FF3030 }
+
+select		{ font-family: "MS UI Gothic", "Osaka";
+				font-size: 14px;
+				color: #603030;
+				background: #CCFFCC;
+				line-height: 125%;
+				border-color: #90FF90;
+				border-width: 2px;
+				border-style: solid }
+
+span.sm		{ font-size: 12px;
+				color: #C03030 }
+
+ol,ul,dl	{ margin: 0.5em;
+				text-indent: 2em }
+
+dt			{ font-weight: bold }
+
+dd			{ margin-top: 0.25em;
+				margin-bottom: 0.25em;
+				text-indent: 0.5em; }
+
+table.stat	{ border-style: solid;
+				border-width: 2px;
+				border-color: #A0A0C0 }
+
+table.form	{ border-style: solid;
+				border-width: 2px;
+				border-color: #D0D080 }
+
+table.res	{ border-style: solid;
+				border-width: 2px }
+
+
